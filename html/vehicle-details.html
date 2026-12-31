@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vehicle Details | LA REVE</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/vehicles.css">
+    <link rel="stylesheet" href="../css/vehicle-details.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <!-- LOGO -->
+        <div class="sidebar-brand">
+            <h2>LA REVE</h2>
+            <span data-translate="managementSystem">
+                Management System
+            </span>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html"
+               class="nav-link"
+               data-translate="dashboard">
+                Dashboard
+            </a>
+
+            <a href="workshops.html"
+               class="nav-link"
+               data-translate="workshops">
+                Workshops
+            </a>
+
+            <a href="suppliers.html"
+               class="nav-link"
+               data-translate="suppliers">
+                Suppliers
+            </a>
+
+            <a href="products.html"
+               class="nav-link"
+               data-translate="products">
+                Products
+            </a>
+
+            <a href="operations.html"
+               class="nav-link"
+               data-translate="operations">
+                Operations
+            </a>
+
+            <a href="invoices.html"
+               class="nav-link"
+               data-translate="invoices">
+                Invoices
+            </a>
+
+            <a href="vehicles.html"
+               class="nav-link active"
+               data-translate="vehicles">
+                Vehicles
+            </a>
+
+            <a href="reports.html"
+               class="nav-link"
+               data-translate="reports">
+                Reports
+            </a>
+
+            <a href="settings.html"
+               class="nav-link"
+               data-translate="settings">
+                Settings
+            </a>
+
+        </nav>
+
+        <!-- LOGOUT -->
+        <div class="sidebar-bottom">
+            <button id="logoutBtn" data-translate="logout">
+                Logout
+            </button>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- PAGE HEADER -->
+        <header class="topbar">
+
+            <div>
+                <h1 data-translate="vehicleDetails">
+                    Vehicle Details
+                </h1>
+
+                <p data-translate="vehicleDetailsSubtitle">
+                    View vehicle information and documents
+                </p>
+            </div>
+
+            <button class="back-btn"
+                    onclick="window.location.href='vehicles.html'">
+
+                ←
+                <span data-translate="backToVehicles">
+                    Back to Vehicles
+                </span>
+
+            </button>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="page-content">
+
+            <!-- VEHICLE INFORMATION -->
+            <section class="details-section">
+
+                <h2 data-translate="vehicleInformation">
+                    Vehicle Information
+                </h2>
+
+                <div id="vehicleInformation"
+                     class="vehicle-information-grid">
+
+                    <p data-translate="loadingVehicle">
+                        Loading vehicle information...
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- VEHICLE DOCUMENTS -->
+            <section class="details-section">
+
+                <h2 data-translate="vehicleDocuments">
+                    Vehicle Documents
+                </h2>
+
+                <div id="vehicleDocuments"
+                     class="documents-grid">
+
+                    <p data-translate="loadingDocuments">
+                        Loading documents...
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script src="../js/translations.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="../js/supabase.js"></script>
+
+<script src="../js/permissions.js"></script>
+
+<script src="../js/vehicle-details.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCM | Workshops</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/workshops.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h2>LE REVE</h2>
+            <span>Management System</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link" data-translate="dashboard">Dashboard</a>
+            <a href="workshops.html" class="nav-link active" data-translate="workshops">Workshops</a>
+            <a href="suppliers.html" class="nav-link" data-translate="suppliers">Suppliers</a>
+            <a href="products.html" class="nav-link" data-translate="products">Materials & Products</a>
+            <a href="operations.html" class="nav-link" data-translate="operations">Operations</a>
+             <a href="invoices.html" class="nav-link" data-translate="invoices">Invoices</a>
+            <a href="reports.html" class="nav-link" data-translate="reports">Reports</a>
+            <a href="vehicles.html" class="nav-link" data-translate="vehicles">Vehicles</a>
+            <a href="settings.html" class="nav-link" data-translate="settings">Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutBtn" data-translate="logout">Log Out</button>
+        </div>
+    </aside>
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 data-translate="workshops">Workshops</h1>
+                <p data-translate="workshopsSubtitle">Manage and monitor all company workshops.</p>
+            </div>
+
+           <button class="primary-btn" id="addWorkshopBtn">
+    + <span data-translate="addWorkshop">Add Workshop</span>
+</button>
+        </header>
+
+        <!-- STATISTICS -->
+        <section class="workshop-stats">
+
+            <div class="stat-card">
+                <span data-translate="totalWorkshops">Total Workshops</span>
+                <h2 id="totalWorkshops">—</h2>
+            </div>
+
+            <div class="stat-card">
+             <span data-translate="active">Active</span>
+                <h2 id="activeWorkshops">—</h2>
+            </div>
+
+            <div class="stat-card">
+               <span data-translate="onHold">On Hold</span>
+                <h2 id="onHoldWorkshops">—</h2>
+            </div>
+
+            <div class="stat-card">
+                <span data-translate="completed">Completed</span>
+                <h2 id="completedWorkshops">—</h2>
+            </div>
+
+        </section>
+
+        <!-- WORKSHOP LIST -->
+        <section class="content-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2 data-translate="workshopList">Workshop List</h2>
+<p data-translate="allRegisteredWorkshops">All registered workshops and their information.</p>
+                </div>
+            </div>
+
+            <div class="filters">
+
+               <input
+    type="search"
+    id="searchWorkshop"
+    data-translate-placeholder="searchWorkshops"
+    placeholder="Search workshops..."
+>
+            
+<select id="statusFilter">
+    <option value="" data-translate="allStatuses">All Statuses</option>
+    <option value="Active" data-translate="active">Active</option>
+    <option value="On Hold" data-translate="onHold">On Hold</option>
+    <option value="Completed" data-translate="completed">Completed</option>
+</select>
+
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th data-translate="workshopName">Workshop Name</th>
+                <th data-translate="location">Location</th>
+                <th data-translate="startDate">Start Date</th>
+                <th data-translate="expectedEndDate">Expected End Date</th>
+                <th data-translate="status">Status</th>
+                <th data-translate="actions">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="workshopsTableBody">
+            <tr>
+                <td colspan="6" class="empty-state" data-translate="noWorkshopsAvailable">
+                    No workshops available.
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</section>
+
+</main>
+</div>
+
+<!-- ADD / EDIT WORKSHOP MODAL -->
+<div class="modal-overlay" id="workshopModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle" data-translate="addWorkshop">Add Workshop</h2>
+                <p data-translate="enterWorkshopInfo">Enter the workshop information.</p>
+            </div>
+
+            <button type="button" class="close-btn" id="closeModal">
+                X
+            </button>
+        </div>
+
+        <form id="workshopForm">
+
+            <input type="hidden" id="workshopId">
+
+            <div class="form-group">
+                <label for="workshopName">
+                    <span data-translate="workshopName">Workshop Name</span> *
+                </label>
+                <input
+                    type="text"
+                    id="workshopName"
+                    data-translate-placeholder="enterWorkshopName"
+                    placeholder="Enter workshop name"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="workshopLocation">
+                    <span data-translate="location">Location</span> *
+                </label>
+                <input
+                    type="text"
+                    id="workshopLocation"
+                    data-translate-placeholder="enterWorkshopLocation"
+                    placeholder="Enter workshop location"
+                    required
+                >
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="startDate" data-translate="startDate">Start Date</label>
+                    <input type="date" id="startDate">
+                </div>
+
+                <div class="form-group">
+                    <label for="endDate" data-translate="expectedEndDate">Expected End Date</label>
+                    <input type="date" id="endDate">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="workshopStatus" data-translate="status">Status</label>
+
+                <select id="workshopStatus">
+                    <option value="Active" data-translate="active">Active</option>
+                    <option value="On Hold" data-translate="onHold">On Hold</option>
+                    <option value="Completed" data-translate="completed">Completed</option>
+                </select>
+            </div>
+
+            <!-- SUPPLIERS AND MATERIALS -->
+            <div class="supplier-materials-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h3 data-translate="suppliersMaterials">Suppliers & Materials</h3>
+                        <p data-translate="assignSuppliersMaterials">
+                            Assign suppliers and the materials used in this workshop.
+                        </p>
+                    </div>
+                </div>
+
+                <div id="supplierMaterialsContainer"></div>
+
+                <button type="button" class="add-supplier-btn" id="addSupplierBtn">
+                    + <span data-translate="addSupplierMaterial">Add Supplier & Material</span>
+                </button>
+
+            </div>
+
+            <div class="form-group">
+                <label for="workshopNotes" data-translate="notes">Notes</label>
+                <textarea
+                    id="workshopNotes"
+                    rows="3"
+                    data-translate-placeholder="additionalInfo"
+                    placeholder="Additional information..."
+                ></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="secondary-btn" id="cancelModal" data-translate="cancel">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn" data-translate="saveWorkshop">
+                    Save Workshop
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+<script src="../js/translations.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/permissions.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/workshops.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Materials & Products | Workshop Management</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/products.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+  
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="sidebar-brand">
+        <h2>LE REVE</h2>
+        <span data-translate="managementSystem">Management System</span>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <a href="dashboard.html"
+           class="nav-link"
+           data-translate="dashboard">Dashboard</a>
+
+        <a href="workshops.html"
+           class="nav-link"
+           data-translate="workshops">Workshops</a>
+
+        <a href="suppliers.html"
+           class="nav-link"
+           data-translate="suppliers">Suppliers</a>
+
+        <a href="products.html"
+           class="nav-link active"
+           data-translate="products">Materials & Products</a>
+
+        <a href="operations.html"
+           class="nav-link"
+           data-translate="operations">Operations</a>
+
+        <a href="invoices.html"
+           class="nav-link"
+           data-translate="invoices">Invoices</a>
+
+        <a href="vehicles.html"
+           class="nav-link"
+           data-translate="vehicles">Vehicles</a>
+
+        <a href="reports.html"
+           class="nav-link"
+           data-translate="reports">Reports</a>
+
+        <a href="settings.html"
+           class="nav-link"
+           data-translate="settings">Settings</a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button type="button"
+                id="logoutBtn"
+                data-translate="logout">
+            Log Out
+        </button>
+    </div>
+
+</aside>
+
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 data-translate="products">Materials & Products</h1>
+
+                <p data-translate="productsSubtitle">
+                    Manage the materials and products used in your workshops.
+                </p>
+            </div>
+        </header>
+
+
+        <section class="page-content">
+
+            <!-- PAGE ACTIONS -->
+            <div class="page-actions">
+
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="searchProduct"
+                        placeholder="Search materials or products..."
+                        data-translate-placeholder="searchProducts"
+                    >
+                </div>
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="addProductBtn"
+                >
+                    + <span data-translate="addProduct">Add Material / Product</span>
+                </button>
+
+            </div>
+
+
+            <!-- PRODUCTS TABLE -->
+            <div class="table-container">
+
+                <div class="table-header">
+                    <div>
+                        <h2 data-translate="allProducts">
+                            All Materials & Products
+                        </h2>
+
+                        <p data-translate="productCatalogue">
+                            Your company's material and product catalogue.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th data-translate="productName">Material / Product</th>
+                                <th data-translate="category">Category</th>
+                                <th data-translate="unit">Unit</th>
+                                <th data-translate="suppliers">Suppliers</th>
+                                <th data-translate="description">Description</th>
+                                <th data-translate="actions">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="productsTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-state" data-translate="noProducts">
+                                    No materials or products added yet.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT PRODUCT MODAL -->
+<div class="modal-overlay" id="productModal">
+
+    <div class="modal">
+
+        <!-- MODAL HEADER -->
+        <div class="modal-header">
+
+            <div>
+                <h2 id="modalTitle" data-translate="addProduct">
+                    Add Material / Product
+                </h2>
+
+                <p data-translate="enterProductInfo">
+                    Enter the material or product information.
+                </p>
+            </div>
+
+            <button
+                type="button"
+                class="close-btn"
+                id="closeModal"
+            >
+                &times;
+            </button>
+
+        </div>
+
+
+        <!-- PRODUCT FORM -->
+        <form id="productForm">
+
+            <input type="hidden" id="productId">
+
+            <div class="form-grid">
+
+                <!-- PRODUCT NAME -->
+                <div class="form-group">
+
+                    <label for="productName" data-translate="productNameRequired">
+                        Material / Product Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="productName"
+                        placeholder="Enter name"
+                        data-translate-placeholder="enterProductName"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- CATEGORY -->
+                <div class="form-group">
+
+                    <label for="productCategory" data-translate="categoryRequired">
+                        Category *
+                    </label>
+
+                    <select id="productCategory" required>
+
+                        <option value="" data-translate="selectCategory">
+                            Select Category
+                        </option>
+
+                        <option value="Construction Material" data-translate="constructionMaterial">
+                            Construction Material
+                        </option>
+
+                        <option value="Electrical" data-translate="electrical">
+                            Electrical
+                        </option>
+
+                        <option value="Plumbing" data-translate="plumbing">
+                            Plumbing
+                        </option>
+
+                        <option value="Finishing" data-translate="finishing">
+                            Finishing
+                        </option>
+
+                        <option value="Equipment" data-translate="equipment">
+                            Equipment
+                        </option>
+
+                        <option value="Other" data-translate="other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- UNIT -->
+                <div class="form-group">
+
+                    <label for="productUnit" data-translate="unitRequired">
+                        Unit of Measurement *
+                    </label>
+
+                    <select id="productUnit" required>
+
+                        <option value="" data-translate="selectUnit">
+                            Select Unit
+                        </option>
+
+                        <option value="Piece" data-translate="piece">Piece</option>
+                        <option value="Kg">Kg</option>
+                        <option value="Ton" data-translate="ton">Ton</option>
+                        <option value="Meter" data-translate="meter">Meter</option>
+                        <option value="Square Meter" data-translate="squareMeter">Square Meter (m²)</option>
+                        <option value="Cubic Meter" data-translate="cubicMeter">Cubic Meter (m³)</option>
+                        <option value="Liter" data-translate="liter">Liter</option>
+                        <option value="Bag" data-translate="bag">Bag</option>
+                        <option value="Box" data-translate="box">Box</option>
+                        <option value="Roll" data-translate="roll">Roll</option>
+                        <option value="Other" data-translate="other">Other</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- SUPPLIERS -->
+                <div class="form-group full-width">
+
+                    <label data-translate="suppliers">
+                        Suppliers
+                    </label>
+
+                    <p class="field-description" data-translate="productSuppliersDescription">
+                        Add the suppliers that provide this material.
+                    </p>
+
+                    <div id="productSuppliersContainer"></div>
+
+                    <button
+                        type="button"
+                        class="add-supplier-btn"
+                        id="addProductSupplierBtn"
+                    >
+                        + <span data-translate="addSupplier">Add Supplier</span>
+                    </button>
+
+                </div>
+
+
+                <!-- DESCRIPTION -->
+                <div class="form-group full-width">
+
+                    <label for="productDescription" data-translate="description">
+                        Description
+                    </label>
+
+                    <textarea
+    id="productDescription"
+    placeholder="Additional information about this material...">
+</textarea>
+
+                </div>
+
+            </div>
+
+
+            <!-- MODAL ACTIONS -->
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelModal"
+                    data-translate="cancel"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                >
+                    <span data-translate="saveMaterial">Save Material</span>
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- SCRIPTS -->
+<script src="../js/translations.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="../js/supabase.js"></script>
+
+<script src="../js/permissions.js"></script>
+
+
+<script src="../js/products.js"></script>
+
+</body>
+</html>

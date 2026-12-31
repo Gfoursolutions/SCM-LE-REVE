@@ -1,0 +1,236 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* =================================
+   GLOBAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #202820;
+    background: #f4f6f3;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+/* =================================
+   APP LAYOUT
+================================= */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px 45px;
+}
+
+/* =================================
+   STANDARD SIDEBAR - ALL PAGES
+================================= */
+
+.sidebar {
+    width: 245px;
+    min-width: 245px;
+    min-height: 100vh;
+    background: #183d32;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 18px;
+    flex-shrink: 0;
+}
+
+/* BRAND */
+
+.sidebar-brand {
+    margin-bottom: 40px;
+    padding: 0 10px;
+}
+
+.sidebar-brand h2 {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.sidebar-brand span {
+    font-size: 12px;
+    color: #c2d3ca;
+}
+
+/* NAVIGATION */
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    padding: 13px 14px;
+    border-radius: 8px;
+    color: #dce8e1;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.nav-link:hover {
+    background: #285344;
+    color: #ffffff;
+}
+
+.nav-link.active {
+    background: #ffffff;
+    color: #183d32;
+    font-weight: 700;
+}
+
+/* LOGOUT */
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.sidebar-bottom button {
+    width: 100%;
+    padding: 13px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #285344;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.2s ease;
+}
+
+.sidebar-bottom button:hover {
+    background: #3b6655;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 100%;
+        min-height: auto;
+    }
+
+    .main-content {
+        padding: 25px 18px;
+    }
+}
+
+/* =========================================
+   STANDARD ACTION BUTTONS
+   EDIT & DELETE
+========================================= */
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 75px;
+    padding: 8px 13px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* EDIT BUTTON */
+
+.edit-btn {
+    background: #edf3fc;
+    color: #2861a5;
+    border-color: #d2e1f5;
+}
+
+.edit-btn:hover {
+    background: #2861a5;
+    color: #ffffff;
+    border-color: #2861a5;
+}
+
+/* DELETE BUTTON */
+
+.delete-btn {
+    background: #fff0f0;
+    color: #c0392b;
+    border-color: #f0cccc;
+}
+
+.delete-btn:hover {
+    background: #c0392b;
+    color: #ffffff;
+    border-color: #c0392b;
+}
+
+/* CLICK EFFECT */
+
+.action-btn:active {
+    transform: scale(0.96);
+}
+
+/* DISABLED */
+
+.action-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .action-buttons {
+        justify-content: flex-start;
+    }
+
+    .action-btn {
+        min-width: 65px;
+        padding: 7px 10px;
+        font-size: 11px;
+    }
+}

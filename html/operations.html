@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operations | Workshop Management</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/operations.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>LE REVE</h2>
+            <span data-translate="managementSystem">Management System</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link" data-translate="dashboard">Dashboard</a>
+            <a href="workshops.html" class="nav-link" data-translate="workshops">Workshops</a>
+            <a href="suppliers.html" class="nav-link" data-translate="suppliers">Suppliers</a>
+            <a href="products.html" class="nav-link" data-translate="products">Materials & Products</a>
+            <a href="operations.html" class="nav-link active" data-translate="operations">Operations</a>
+            <a href="invoices.html" class="nav-link" data-translate="invoices">Invoices</a>
+            <a href="vehicles.html" class="nav-link" data-translate="vehicles">Vehicles</a>
+            <a href="reports.html" class="nav-link" data-translate="reports">Reports</a>
+            <a href="settings.html" class="nav-link" data-translate="settings">Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button type="button" id="logoutBtn" data-translate="logout">
+                Log Out
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 data-translate="operations">Operations</h1>
+                <p data-translate="operationsSubtitle">
+                    Record and manage workshop operations and material expenses.
+                </p>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-actions">
+
+                <input
+                    type="text"
+                    id="searchOperation"
+                    placeholder="Search operations..."
+                    data-translate-placeholder="searchOperations"
+                >
+
+                <button type="button" class="primary-btn" id="addOperationBtn">
+                    + <span data-translate="addOperation">Add Operation</span>
+                </button>
+
+            </div>
+
+            <div class="table-container">
+
+                <div class="table-header">
+                    <div>
+                        <h2 data-translate="allOperations">All Operations</h2>
+                        <p data-translate="recordedActivities">
+                            Recorded workshop activities and material transactions.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Operation Date</th>
+                                <th>Workshop</th>
+                                <th>Location</th>
+                                <th>Description</th>
+                                <th>Materials</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="operationsTableBody">
+                            <tr>
+                                <td colspan="7" class="empty-state">
+                                    Loading operations...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT OPERATION MODAL -->
+
+<div class="modal-overlay" id="operationModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2 id="modalTitle">Add Operation</h2>
+                <p>Enter the operation details and materials.</p>
+            </div>
+
+            <button type="button" class="close-btn" id="closeModal">X</button>
+
+        </div>
+
+        <form id="operationForm">
+
+            <input type="hidden" id="operationId">
+
+            <!-- OPERATION INFORMATION -->
+
+            <div class="form-section">
+
+                <h3>Operation Information</h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="operationWorkshop">Workshop *</label>
+                        <select id="operationWorkshop" required>
+                            <option value="">Loading workshops...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="operationDate">Operation Date *</label>
+                        <input type="date" id="operationDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="operationLocation">Location *</label>
+                        <input
+                            type="text"
+                            id="operationLocation"
+                            placeholder="Enter operation location"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="operationStatus">Status *</label>
+                        <select id="operationStatus" required>
+                            <option value="Pending">Pending</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="operationDescription">Description</label>
+                        <textarea
+                            id="operationDescription"
+                            rows="3"
+                            placeholder="Describe the operation..."
+                        ></textarea>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- MATERIALS -->
+
+            <div class="form-section materials-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Materials & Expenses</h3>
+                        <p>Add materials and their suppliers involved in this operation.</p>
+                    </div>
+                </div>
+
+                <div id="operationItemsContainer"></div>
+
+                <button
+                    type="button"
+                    class="add-item-btn"
+                    id="addOperationItemBtn"
+                >
+                    + Add Material
+                </button>
+
+            </div>
+
+            <!-- ACTIONS -->
+
+            <div class="modal-actions">
+
+                <button type="button" class="cancel-btn" id="cancelModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn" id="saveOperationBtn">
+                    Save Operation
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- SCRIPTS: ORDER MATTERS -->
+<!-- SCRIPTS -->
+
+<script src="../js/translations.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="../js/supabase.js"></script>
+
+<script src="../js/permissions.js"></script>
+
+<script src="../js/operations.js"></script>
+</body>
+</html>

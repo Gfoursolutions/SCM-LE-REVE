@@ -1,0 +1,176 @@
+
+/* ==========================================
+   VEHICLE DETAILS PAGE
+========================================== */
+
+/* MAIN DETAILS CONTAINER */
+
+.details-section {
+    background: #ffffff;
+    border: 1px solid #e7ece7;
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+/* SECTION HEADINGS */
+
+.details-section h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #183d32;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #edf0ed;
+}
+
+/* VEHICLE INFORMATION */
+
+.vehicle-information-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.vehicle-info-item {
+    background: #f4f6f3;
+    border: 1px solid #edf0ed;
+    padding: 17px;
+    border-radius: 8px;
+    transition: 0.2s ease;
+}
+
+.vehicle-info-item:hover {
+    border-color: #cbd9ce;
+}
+
+.vehicle-info-item span {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: #89938c;
+    margin-bottom: 8px;
+}
+
+.vehicle-info-item strong {
+    display: block;
+    font-size: 13px;
+    color: #202820;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* DOCUMENTS GRID */
+
+.documents-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* DOCUMENT CARD */
+
+.document-card {
+    background: #ffffff;
+    border: 1px solid #e7ece7;
+    border-radius: 10px;
+    padding: 20px;
+    transition: 0.2s ease;
+}
+
+.document-card:hover {
+    border-color: #cbd9ce;
+    box-shadow: 0 4px 14px rgba(24, 61, 50, 0.06);
+}
+
+.document-card h3 {
+    color: #183d32;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #edf0ed;
+}
+
+/* DOCUMENT RECORDS */
+
+.document-record {
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0ed;
+}
+
+.document-record:last-child {
+    border-bottom: none;
+}
+
+.document-record span {
+    display: block;
+    color: #89938c;
+    font-size: 11px;
+    margin-bottom: 6px;
+}
+
+.document-record strong {
+    display: block;
+    color: #202820;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* BACK BUTTON */
+
+.back-btn {
+    padding: 12px 18px;
+    background: #205440;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.back-btn:hover {
+    background: #183d32;
+}
+
+/* PAGE HEADER */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+    .details-section {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 600px) {
+    .vehicle-information-grid,
+    .documents-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .details-section {
+        padding: 18px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .back-btn {
+        width: 100%;
+    }
+}

@@ -1,0 +1,284 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suppliers | Workshop Management</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/suppliers.css">
+</head>
+<body>
+
+<div class="app-container">
+
+   
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="sidebar-brand">
+        <h2>LE REVE</h2>
+        <span data-translate="managementSystem">Management System</span>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <a href="dashboard.html"
+           class="nav-link"
+           data-translate="dashboard">Dashboard</a>
+
+        <a href="workshops.html"
+           class="nav-link"
+           data-translate="workshops">Workshops</a>
+
+        <a href="suppliers.html"
+           class="nav-link active"
+           data-translate="suppliers">Suppliers</a>
+
+        <a href="products.html"
+           class="nav-link"
+           data-translate="products">Materials & Products</a>
+
+        <a href="operations.html"
+           class="nav-link"
+           data-translate="operations">Operations</a>
+
+        <a href="invoices.html"
+           class="nav-link"
+           data-translate="invoices">Invoices</a>
+
+        <a href="vehicles.html"
+           class="nav-link"
+           data-translate="vehicles">Vehicles</a>
+
+        <a href="reports.html"
+           class="nav-link"
+           data-translate="reports">Reports</a>
+
+        <a href="settings.html"
+           class="nav-link"
+           data-translate="settings">Settings</a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <button type="button"
+                id="logoutBtn"
+                data-translate="logout">
+            Log Out
+        </button>
+    </div>
+
+</aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 data-translate="suppliers">Suppliers</h1>
+                <p data-translate="suppliersSubtitle">
+                    Manage your company's suppliers and their information.
+                </p>
+            </div>
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <section class="page-content">
+
+            <div class="page-actions">
+
+                <div class="search-box">
+                    <input
+                        type="text"
+                        id="searchSupplier"
+                        placeholder="Search suppliers..."
+                        data-translate-placeholder="searchSuppliers"
+                    >
+                </div>
+
+                <button class="primary-btn" id="addSupplierBtn">
+                    + <span data-translate="addSupplier">Add Supplier</span>
+                </button>
+
+            </div>
+
+
+            <!-- SUPPLIER TABLE -->
+            <div class="table-container">
+
+                <div class="table-header">
+                    <div>
+                        <h2 data-translate="allSuppliers">All Suppliers</h2>
+                        <p data-translate="supplierDirectory">
+                            Supplier directory and contact information.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-translate="supplierName">Supplier Name</th>
+                                <th data-translate="contactPerson">Contact Person</th>
+                                <th data-translate="phoneNumber">Phone Number</th>
+                                <th data-translate="email">Email</th>
+                                <th data-translate="address">Address</th>
+                                <th data-translate="actions">Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="suppliersTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-state" data-translate="noSuppliers">
+                                    No suppliers added yet.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+
+<!-- ADD / EDIT SUPPLIER MODAL -->
+<div class="modal-overlay" id="supplierModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <h2 id="modalTitle" data-translate="addSupplier">Add Supplier</h2>
+                <p data-translate="enterSupplierInfo">
+                    Enter the supplier's information.
+                </p>
+            </div>
+
+            <button type="button" class="close-btn" id="closeModal">
+                &times;
+            </button>
+        </div>
+
+
+        <form id="supplierForm">
+
+            <input type="hidden" id="supplierId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="supplierName" data-translate="supplierNameRequired">
+                        Supplier Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="supplierName"
+                        placeholder="Enter supplier name"
+                        data-translate-placeholder="enterSupplierName"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="contactPerson" data-translate="contactPerson">
+                        Contact Person
+                    </label>
+
+                    <input
+                        type="text"
+                        id="contactPerson"
+                        placeholder="Enter contact person"
+                        data-translate-placeholder="enterContactPerson"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="phoneNumber" data-translate="phoneNumber">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phoneNumber"
+                        placeholder="Enter phone number"
+                        data-translate-placeholder="enterPhone"
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="email" data-translate="email">Email</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter email address"
+                        data-translate-placeholder="enterEmail"
+                    >
+                </div>
+
+
+                <div class="form-group full-width">
+                    <label for="address" data-translate="address">Address</label>
+
+                    <input
+                        type="text"
+                        id="address"
+                        placeholder="Enter supplier address"
+                        data-translate-placeholder="enterSupplierAddress"
+                    >
+                </div>
+
+
+                <div class="form-group full-width">
+                    <label for="supplierNotes" data-translate="notes">Notes</label>
+
+                    <textarea
+                        id="supplierNotes"
+                        rows="3"
+                        placeholder="Additional information..."
+                        data-translate-placeholder="additionalInfo"
+                    ></textarea>
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button type="button" class="cancel-btn" id="cancelModal"
+                    data-translate="cancel">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-btn">
+                    <span data-translate="saveSupplier">Save Supplier</span>
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+<script src="../js/translations.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/permissions.js"></script>
+<script src="../js/suppliers.js"></script>
+
+</body>
+</html>

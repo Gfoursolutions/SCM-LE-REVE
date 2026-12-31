@@ -1,0 +1,429 @@
+
+/* =================================
+   WORKSHOPS PAGE
+================================= */
+
+/* APP LAYOUT */
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+/* TOPBAR */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.topbar h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.topbar p {
+    color: #859087;
+    font-size: 13px;
+}
+
+/* BUTTONS */
+
+.primary-btn,
+.secondary-btn {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.primary-btn {
+    background: #205440;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #163e2e;
+}
+
+.secondary-btn {
+    background: #edf1ed;
+    color: #526056;
+}
+
+/* STATISTICS */
+
+.workshop-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #e9ede9;
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.stat-card span {
+    font-size: 12px;
+    color: #78847b;
+}
+
+.stat-card h2 {
+    font-size: 27px;
+    color: #183d32;
+    margin-top: 14px;
+}
+
+/* CONTENT PANEL */
+
+.content-panel {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e9ede9;
+    border-radius: 10px;
+}
+
+.panel-header {
+    margin-bottom: 22px;
+}
+
+.panel-header h2 {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.panel-header p {
+    color: #859087;
+    font-size: 12px;
+}
+
+/* FILTERS */
+
+.filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.filters input,
+.filters select {
+    height: 42px;
+    padding: 0 13px;
+    border: 1px solid #dce3dd;
+    border-radius: 7px;
+    background: white;
+    outline: none;
+    font-size: 12px;
+}
+
+.filters input {
+    width: 280px;
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: #28634f;
+}
+
+/* TABLE */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+th {
+    text-align: left;
+    color: #879189;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 14px 12px;
+    border-bottom: 1px solid #edf0ed;
+}
+
+td {
+    padding: 16px 12px;
+    font-size: 12px;
+    color: #4d5a50;
+    border-bottom: 1px solid #f0f2f0;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 35px;
+    color: #9aa39c;
+}
+
+/* STATUS */
+
+.status {
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.status-active {
+    background: #e8f4ec;
+    color: #28734a;
+}
+
+.status-hold {
+    background: #edf0f4;
+    color: #657184;
+}
+
+.status-completed {
+    background: #e8f0fa;
+    color: #416b9a;
+}
+
+/* MODAL */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 35, 25, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal {
+    width: 100%;
+    max-width: 550px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 12px;
+    padding: 28px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.modal-header p {
+    color: #879189;
+    font-size: 12px;
+}
+
+.close-btn {
+    border: none;
+    background: transparent;
+    font-size: 25px;
+    color: #778078;
+    cursor: pointer;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce3dd;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #28634f;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* SUPPLIERS AND MATERIALS */
+
+.supplier-materials-section {
+    margin-top: 25px;
+    padding: 20px;
+    background: #f7f9f7;
+    border: 1px solid #e5ebe6;
+    border-radius: 9px;
+}
+
+.section-heading {
+    margin-bottom: 18px;
+}
+
+.section-heading h3 {
+    font-size: 14px;
+    color: #183d32;
+    margin-bottom: 6px;
+}
+
+.section-heading p {
+    font-size: 11px;
+    color: #879189;
+    line-height: 1.5;
+}
+
+.supplier-material-row {
+    background: white;
+    border: 1px solid #e5ebe6;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+.supplier-material-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+}
+
+.supplier-material-row .form-group {
+    margin-bottom: 0;
+}
+
+.remove-supplier-btn {
+    height: 39px;
+    padding: 0 12px;
+    border: 1px solid #f0d6d6;
+    border-radius: 7px;
+    background: #fff5f5;
+    color: #b64a4a;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.add-supplier-btn {
+    width: 100%;
+    padding: 12px;
+    border: 1px dashed #8ba99a;
+    border-radius: 7px;
+    background: transparent;
+    color: #205440;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add-supplier-btn:hover {
+    background: #edf4ef;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 1100px) {
+    .workshop-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 750px) {
+    .main-content {
+        padding: 20px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .filters input {
+        width: 100%;
+    }
+}
+
+@media (max-width: 550px) {
+    .supplier-material-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .remove-supplier-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .workshop-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}

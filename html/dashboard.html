@@ -1,0 +1,188 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCM | Dashboard</title>
+
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <h2>LE REVE</h2>
+            <span>Management System</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link active" data-translate="dashboard">Dashboard</a>
+            <a href="workshops.html" class="nav-link" data-translate="workshops">Workshops</a>
+            <a href="suppliers.html" class="nav-link" data-translate="suppliers">Suppliers</a>
+            <a href="products.html" class="nav-link" data-translate="products">Materials & Products</a>
+            <a href="operations.html" class="nav-link" data-translate="operations">Operations</a>
+             <a href="invoices.html" class="nav-link" data-translate="invoices">Invoices</a>
+            <a href="reports.html" class="nav-link" data-translate="reports">Reports</a>
+            <a href="vehicles.html" class="nav-link" data-translate="vehicles">Vehicles</a>
+            <a href="settings.html" class="nav-link" data-translate="settings">Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutBtn" data-translate="logout">Log Out</button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+               <h1 data-translate="dashboard">Dashboard</h1>
+                <p data-translate="welcomeSubtitle">Welcome to your workshop management system.</p>
+            </div>
+
+            <div class="topbar-date" id="currentDate"></div>
+        </header>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-label" data-translate="totalWorkshops">Total Workshops</span>
+<h2 id="totalWorkshops">—</h2>
+<p data-translate="allWorkshops">All registered workshops</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label" data-translate="activeWorkshops">Active Workshops</span>
+<h2 id="activeWorkshops">—</h2>
+<p data-translate="inProgress">Currently in progress</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label" data-translate="pendingReports">Pending Reports</span>
+<h2 id="pendingReports">—</h2>
+<p data-translate="waitingReview">Waiting for review</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-label" data-translate="totalExpenses">Total Expenses</span>
+<h2 id="totalExpenses">—</h2>
+<p data-translate="currentMonth">Current month</p>
+            </div>
+
+        </section>
+
+        <!-- DASHBOARD CONTENT -->
+        <section class="dashboard-grid">
+
+            <!-- RECENT OPERATIONS -->
+            <div class="dashboard-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2 data-translate="recentOperations">Recent Operations</h2>
+<p data-translate="latestTransactions">Latest workshop transactions</p>
+                    </div>
+
+                    <a href="operations.html" data-translate="viewAll">View All</a>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th data-translate="workshop">Workshop</th>
+<th data-translate="supplier">Supplier</th>
+<th data-translate="description">Description</th>
+<th data-translate="amount">Amount</th>
+<th data-translate="status">Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recentOperations">
+    <tr>
+        <td colspan="5" class="empty-state" data-translate="noOperations">
+            No operations available.
+        </td>
+    </tr>
+</tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- WORKSHOP OVERVIEW -->
+            <div class="dashboard-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h2 data-translate="workshopOverview">Workshop Overview</h2>
+<p data-translate="currentWorkshopStatus">Current workshop status</p>
+                    </div>
+
+                    <a href="workshops.html" data-translate="viewAll">View All</a>
+                </div>
+
+                <div id="workshopOverview" class="empty-state" data-translate="noWorkshops">
+    No workshops available.
+</div>
+
+            </div>
+
+        </section>
+
+        <!-- WHATSAPP REPORTS -->
+        <section class="dashboard-panel reports-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2 data-translate="whatsappReports">WhatsApp Reports</h2>
+<p data-translate="automatedReports">Reports received through the automated system</p>
+                </div>
+
+                <a href="reports.html" data-translate="reviewReports">Review Reports</a>
+            </div>
+
+            <div class="report-summary">
+
+                <div>
+                    <span class="report-number" id="receivedReports">—</span>
+                  <p data-translate="received">Received</p>
+                </div>
+
+                <div>
+                    <span class="report-number" id="processedReports">—</span>
+                    <p data-translate="processed">Successfully Processed</p>
+                </div>
+
+                <div>
+                    <span class="report-number" id="reportsNeedingReview">—</span>
+                 <p data-translate="waitingReview">Waiting for Review</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../js/translations.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabase.js"></script>
+<script src="../js/dashboard.js"></script>
+
+</body>
+</html>
